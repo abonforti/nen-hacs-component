@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+### Added
+
+- Diagnostics download, from the integration's menu. It holds the consumption history and contract data NeN returned, with account, property and supply identifiers redacted.
+
 ### Removed
 
 - The `/invoices` call. Its result was never read by anything, so it cost one request per refresh and produced nothing. The endpoint stays documented in `docs/API.md`.
