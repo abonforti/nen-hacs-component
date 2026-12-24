@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.device_registry import DeviceEntry
@@ -11,6 +11,7 @@ from .api import NenApiClient
 from .const import CONF_EXCLUDED, CONF_PASSWORD, CONF_USERNAME, DOMAIN
 from .coordinator import NenDataCoordinator
 from .models import subscription_identity
+from .statistics import async_import_gas_history
 
 PLATFORMS = [Platform.SENSOR]
 
@@ -31,6 +32,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     _purge_unselected_devices(hass, entry, coordinator)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
+
+    @callback
+    def import_gas_history() -> None:
+        if not coordinator.last_update_success:
+            return
+        for sub in (coordinator.data or {}).get("subscriptions", {}).values():
+            if sub.get("utility") == "GA":
+                entry.async_create_task(hass, async_import_gas_history(hass, sub))
+
+    import_gas_history()
+    entry.async_on_unload(coordinator.async_add_listener(import_gas_history))
     return True
 
 
