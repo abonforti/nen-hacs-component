@@ -299,6 +299,9 @@ def _parse_consumptions(data: dict) -> dict:
         # as an attribute rather than a standalone sensor for that reason.
         "delta_percentage": _safe_float(ac.get("deltaPercentage")),
         "daily": daily,
+        # Only reported by the diagnostics download.
+        "past_months": data.get("consumptions", {}).get("pastMonths", []),
+        "readings": data.get("readings", []),
         "latest_value": latest_value,
         "latest_date": latest_date,
     }

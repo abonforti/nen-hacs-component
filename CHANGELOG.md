@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+### Added
+
+- Diagnostics download, from the integration's menu. It holds the consumption history and contract data NeN returned, with account, property and supply identifiers redacted.
+
 ### Removed
 
 - The `/invoices` call. Its result was never read by anything, so it cost one request per refresh and produced nothing. The endpoint stays documented in `docs/API.md`.
@@ -58,6 +64,7 @@ First tagged release. Everything below is what the integration ships with, not a
 - These sensors expose account-level totals and are not suitable as primary sources for the Home Assistant Energy Dashboard. See the README for details.
 - Requires Home Assistant 2026.4.4 or later, enforced through `hacs.json`.
 
+[1.3.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.3.0
 [1.2.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.2.0
 [1.1.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.1.0
 [1.0.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.0.0
