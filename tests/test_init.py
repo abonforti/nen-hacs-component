@@ -97,7 +97,24 @@ class SetupEntryTest(unittest.IsolatedAsyncioTestCase):
         await self._setup(entry)
 
         entry.add_update_listener.assert_called_once()
-        entry.async_on_unload.assert_called_once()
+        entry.async_on_unload.assert_any_call(entry.add_update_listener.return_value)
+
+    async def test_only_gas_history_is_imported(self) -> None:
+        entry = make_entry()
+
+        with patch(
+            "custom_components.nen.async_import_gas_history", new=MagicMock()
+        ) as importer:
+            _, hass, _, _, _, coordinator = await self._setup(entry)
+            importer.assert_called_once_with(hass, {"utility": "GA"})
+
+            # A refresh writes it again, a failed one does not.
+            refresh = coordinator.async_add_listener.call_args.args[0]
+            refresh()
+            self.assertEqual(importer.call_count, 2)
+            coordinator.last_update_success = False
+            refresh()
+            self.assertEqual(importer.call_count, 2)
 
     async def test_devices_no_longer_selected_are_dropped_on_setup(self) -> None:
         stale = make_device("ee-old")

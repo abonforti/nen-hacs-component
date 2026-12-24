@@ -3,6 +3,7 @@
   "name": "NeN Energy",
   "codeowners": ["@abonforti"],
   "config_flow": true,
+  "dependencies": ["recorder"],
   "documentation": "https://github.com/abonforti/nen-hacs-component",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/abonforti/nen-hacs-component/issues",

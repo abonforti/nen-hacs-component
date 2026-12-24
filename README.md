@@ -75,11 +75,11 @@ To set up only some of them, open the integration's **Configure** menu and clear
 
 ## Energy Dashboard Integration
 
-These sensors expose account-level data (consumption totals, billing info). They are **not suitable as primary sources** for the Home Assistant Energy Dashboard.
+These sensors expose account-level data (consumption totals, billing info). The sensors are **not suitable as primary sources** for the Home Assistant Energy Dashboard.
 
 For grid consumption:
 - **Electricity**: use a real-time clamp meter (e.g., Shelly EM) paired with the NeN Energy sensors as sanity checks
-- **Gas**: manual monthly readings from your distributor (NeN does not provide real-time gas consumption)
+- **Gas**: pick the **NeN Gas** statistic as the gas source. NeN reports gas by the month and about two months late, so the integration writes the whole history to long-term statistics, with each month in its own place. There is no daily detail: a month appears as a single value on its first day.
 
 YTD sensors are useful for detecting anomalies or validating billing accuracy.
 

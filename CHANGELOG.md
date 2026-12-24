@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Monthly gas history in long-term statistics, going back to the start of the contract. Each month is recorded in the month it was used, and NeN's estimates are replaced once the real reading arrives. The statistic can be used as a gas source in the Energy Dashboard.
+
 ## [1.3.0] - 2026-12-24
 
 ### Added
