@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-24
+
 ### Added
 
 - Monthly gas history in long-term statistics, going back to the start of the contract. Each month is recorded in the month it was used, and NeN's estimates are replaced once the real reading arrives. The statistic can be used as a gas source in the Energy Dashboard.
@@ -68,6 +70,7 @@ First tagged release. Everything below is what the integration ships with, not a
 - These sensors expose account-level totals and are not suitable as primary sources for the Home Assistant Energy Dashboard. See the README for details.
 - Requires Home Assistant 2026.4.4 or later, enforced through `hacs.json`.
 
+[1.4.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.4.0
 [1.3.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.3.0
 [1.2.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.2.0
 [1.1.0]: https://github.com/abonforti/nen-hacs-component/releases/tag/v1.1.0
